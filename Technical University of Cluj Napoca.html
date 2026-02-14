@@ -1,0 +1,112 @@
+<html>
+<head>
+    <title>Technical University of Cluj-Napoca</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        img {
+            display: block;
+            margin: 0 auto;
+        }
+        a:link {
+            color: orange;
+        }
+        a:visited {
+            color: green;
+        }
+        a:active {
+            color: red;
+        }
+        table {
+            margin: 0 auto;
+            border-collapse: collapse;
+            width: 60%;
+        }
+        td {
+            vertical-align: middle;
+            text-align: left;
+            padding: 10px;
+        }
+        td.label {
+            width: 30%;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Technical University of Cluj-Napoca</h1>
+    <img src="logo.gif">
+
+    <p>
+        <a href="http://www.cs.utcluj.ro">Computer Science Department</a>
+    </p>
+
+    <form action="MyFile.php" method="POST">
+        <table>
+            <tr>
+                <td class="label"><label for="fname">First Name:</label></td>
+                <td><input type="text" name="fname" id="fname"></td>
+            </tr>
+            <tr>
+                <td class="label"><label for="lname">Last Name:</label></td>
+                <td><input type="text" name="lname" id="lname"></td>
+            </tr>
+            <tr>
+                <td class="label"><label for="birthplace">Place of Birth:</label></td>
+                <td><input type="text" name="birthplace" id="birthplace"></td>
+            </tr>
+            <tr>
+                <td class="label"><label for="address">Address:</label></td>
+                <td><input type="text" name="address" id="address"></td>
+            </tr>
+            <tr>
+                <td class="label"><label for="gender">Gender:</label></td>
+                <td>
+                    <select name="gender" id="gender">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td class="label">Date of Birth:</td>
+                <td>
+                    <select name="day">
+                        <?php for ($i = 1; $i <= 31; $i++) echo "<option>$i</option>"; ?>
+                    </select>
+                    <select name="month">
+                        <?php
+                        $months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+                        foreach ($months as $month) echo "<option>$month</option>";
+                        ?>
+                    </select>
+                    <select name="year">
+                        <?php for ($i = 1950; $i <= 2024; $i++) echo "<option>$i</option>"; ?>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td class="label">Years of Study:</td>
+                <td>
+                    <input type="radio" name="years" value="1-3" id="y1"><label for="y1">Years 1-3</label><br>
+                    <input type="radio" name="years" value="4-5" id="y2"><label for="y2">Years 4-5</label>
+                </td>
+            </tr>
+            <tr>
+                <td class="label"><label for="scholarship">Scholarship:</label></td>
+                <td><input type="checkbox" name="scholarship" id="scholarship" value="yes"> Takes scholarship</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>
+                    <input type="submit" value="Submit">
+                    <input type="reset" value="Clear">
+                </td>
+            </tr>
+        </table>
+    </form>
+
+</body>
+</html>

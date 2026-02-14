@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Data System</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <style>
+        table { border-collapse: collapse; width: 80%; margin: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+    <h1>Student Data Management</h1>
+    
+    <!-- Part 1: JSON + Local Storage -->
+    <h2>1. Save Student to Local Storage</h2>
+    <button onclick="saveStudent()">Save Sample Student</button>
+    <a href="student_details.html">View Saved Student</a>
+
+    <!-- Part 2: AJAX Fetch from Database -->
+    <h2>2. Load Students from Database</h2>
+    <button onclick="loadStudents()">Fetch Students</button>
+    <div id="studentsTable"></div>
+
+    <script>
+        // 1. Save JSON to Local Storage
+        function saveStudent() {
+            const student = {
+                id: 1,
+                name: "Ion",
+                surname: "Popescu",
+                gender: "Male",
+                year_of_study: "1-3",
+                scholarship: "Yes"
+            };
+            localStorage.setItem("studentData", JSON.stringify(student));
+            alert("Student saved to Local Storage!");
+        }
+
+        // 2. AJAX Call to Database
+        function loadStudents() {
+            $.ajax({
+                url: "fetch_students.php",
+                type: "GET",
+                success: function(data) {
+                    let html = "<table><tr><th>ID</th><th>Name</th><th>Surname</th><th>Gender</th></tr>";
+                    JSON.parse(data).forEach(student => {
+                        html += `<tr>
+                            <td>${student.Student_Id}</td>
+                            <td>${student.Name}</td>
+                            <td>${student.Surname}</td>
+                            <td>${student.Gender}</td>
+                        </tr>`;
+                    });
+                    html += "</table>";
+                    $("#studentsTable").html(html);
+                },
+                error: function(xhr, status, error) {
+                    console.error("AJAX Error: " + error);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<html>
+<head>
+    <title>Student Information</title>
+</head>
+<body>
+    <?php
+    echo "<b>Hello.</b><br><br>";
+
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        $fname = $_POST["fname"];
+        $lname = $_POST["lname"];
+        $birthplace = $_POST["birthplace"];
+        $address = $_POST["address"];
+        $gender = $_POST["gender"];
+        $day = $_POST["day"];
+        $month = $_POST["month"];
+        $year = $_POST["year"];
+        $years = $_POST["years"];
+        $scholarship = isset($_POST["scholarship"]) ? "Takes scholarship" : "Doesn’t take scholarship";
+
+        $currentYear = date("Y");
+        $age = $currentYear - $year;
+
+        echo "<strong>Name:</strong> $fname<br>";
+        echo "<strong>Surname:</strong> $lname<br>";
+        echo "<strong>Gender:</strong> $gender<br>";
+        echo "<strong>Date of Birth:</strong> $day, $month, $year<br>";
+        echo "<strong>Years of Study:</strong> $years<br>";
+        echo "<strong>$scholarship</strong><br>";
+        echo "<strong>Age:</strong> $age<br>";
+    }
+    ?>
+</body>
+</html>

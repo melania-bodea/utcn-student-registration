@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Technical University of Cluj-Napoca</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        a:link { color: orange; } a:visited { color: green; } a:active { color: red; }
+        table { width: 60%; margin: 20px auto; border-collapse: collapse; }
+        td { padding: 8px; vertical-align: middle; }
+        td:first-child { width: 30%; text-align: left; }
+    </style>
+</head>
+<body>
+    <h1>Technical University of Cluj-Napoca</h1>
+    <img src="logo.gif" alt="University Logo" style="display: block; margin: 0 auto;">
+    <a href="http://www.cs.utcluj.ro">Computer Science Department</a>
+
+    <form action="MyFile.php" method="POST">
+        <table border="0">
+            <!-- Student Form Fields (Same as Before) -->
+            <tr><td>Name:</td><td><input type="text" name="name" required></td></tr>
+            <tr><td>Surname:</td><td><input type="text" name="surname" required></td></tr>
+            <!-- ... (Other fields: gender, date of birth, etc.) ... -->
+            <tr><td colspan="2"><input type="submit" value="Submit"></td></tr>
+        </table>
+    </form>
+</body>
+</html>
